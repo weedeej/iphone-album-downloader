@@ -19,6 +19,20 @@ Double-click **Start Album Copier.cmd**, or launch it from PowerShell.
 .\.venv\Scripts\python.exe -m album_copier
 ```
 
+## Build the portable Windows EXE
+
+Use the Windows x64 build of Python 3.12 with Tcl/Tk. From the repository root, run these commands in PowerShell. If you already created `.venv` with that interpreter, start with the second command.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt PyInstaller==6.22.3 pyinstaller-hooks-contrib==2026.11
+.\.venv\Scripts\python.exe -m PyInstaller .\tools\windows\iPhoneAlbumCopier.spec
+```
+
+The build produces **`dist\iPhoneAlbumCopier.exe`**. Copy that single file to another Windows x64 PC and double-click it. The EXE includes Python and Tk. Apple Devices is required on the PC that connects to the iPhone.
+
+To record the checksum for distribution, run `Get-FileHash .\dist\iPhoneAlbumCopier.exe -Algorithm SHA256`. For a new release, update the [Windows version information](tools/windows/version.txt) before building.
+
 ## Copy albums
 
 1. Click **Refresh** after connecting or unlocking the iPhone. The checklist shows user-created Photos albums, their item counts and the parent folders of albums with matching names.
